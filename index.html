@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الميدان الجنوبي | صحيفة إلكترونية جنوبية مستقلة</title>
+    <meta property="og:title" content="الميدان الجنوبي - منبر إعلامي جنوبي مستقل">
+    <meta property="og:description" content="صحيفة الميدان الجنوبي الإلكترونية: سياسية، اجتماعية، ثقافية، رياضية. نغطي الشأن الجنوبي بمهنية وحياد">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200">
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {font-family: 'Arial', 'Tahoma', sans-serif; background: #f5f5f5; color: #222;}
+        .header {background: linear-gradient(135deg, #8B0000, #d40000); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 3px 10px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 1000;}
+        .menu-btn {background: rgba(255,255,255,0.2); border: 2px solid white; color: white; width: 45px; height: 45px; font-size: 22px; cursor: pointer; border-radius: 5px;}
+        .logo {color: white; font-size: 38px; font-weight: 900; font-family: 'Traditional Arabic'; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);}
+        .logo span {color: #FFD700;}
+        .breaking-bar {background: #000; color: white; padding: 10px 0; overflow: hidden;}
+        .breaking-content {display: flex; align-items: center; animation: scroll 30s linear infinite;}
+        .breaking-label {background: #d40000; padding: 8px 20px; font-weight: bold; margin-left: 20px;}
+        @keyframes scroll {0% {transform: translateX(-100%);} 100% {transform: translateX(100%);}}
+        .sidebar {display: none; background: #8B0000; color: white; padding: 0; position: fixed; top: 75px; right: 0; width: 280px; height: calc(100% - 75px); overflow-y: auto; z-index: 999;}
+        .sidebar.active {display: block;}
+        .sidebar h3 {padding: 20px; font-size: 22px; background: #6a0000;}
+        .sidebar ul {list-style: none;}
+        .sidebar li {border-bottom: 1px solid #a00;}
+        .sidebar li a {color: white; text-decoration: none; display: block; padding: 18px 20px;}
+        .sidebar li a:hover {background: #a00; padding-right: 30px;}
+        .container {max-width: 1300px; margin: 0 auto; padding: 20px 15px;}
+        .main-article {background: white; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;}
+        .main-article img {width: 100%; height: 450px; object-fit: cover;}
+        .main-article-content {padding: 30px;}
+        .category-tag {background: #d40000; color: white; padding: 8px 16px; font-size: 14px; display: inline-block; margin-bottom: 15px; border-radius: 3px;}
+        .main-article h1 {font-size: 34px; color: #111; margin-bottom: 18px; line-height: 1.4;}
+        .main-article p {color: #333; font-size: 19px; line-height: 2;}
+        .date {color: #777; font-size: 15px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;}
+        .section-title {font-size: 28px; color: #8B0000; margin: 40px 0 20px; padding-bottom: 12px; border-bottom: 4px solid #d40000; display: flex; align-items: center; font-weight: 900;}
+        .section-title::before {content: "▌"; margin-left: 12px; color: #FFD700; font-size: 32px;}
+        .news-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px;}
+        .news-card {background: white; box-shadow: 0 3px 12px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;}
+        .news-card img {width: 100%; height: 220px; object-fit: cover;}
+        .news-card-content {padding: 20px;}
+        .news-card h3 {font-size: 20px; color: #111; margin: 12px 0; line-height: 1.5;}
+        .news-card p {color: #666; font-size: 15px; line-height: 1.7;}
+        .footer {background:

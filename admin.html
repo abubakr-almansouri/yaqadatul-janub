@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الميدان الجنوبي</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {font-family: 'Arial', 'Tahoma', sans-serif; background: #1a1a1a; color: #fff;}
+        .login-box {max-width: 400px; margin: 100px auto; background: #2a2a2a; padding: 40px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+        .login-box h1 {color: #FFD700; text-align: center; margin-bottom: 30px; font-size: 32px;}
+        .login-box input {width: 100%; padding: 15px; margin-bottom: 20px; border: 2px solid #8B0000; background: #1a1a1a; color: white; border-radius: 5px; font-size: 16px;}
+        .login-box button {width: 100%; padding: 15px; background: #8B0000; color: white; border: none; font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer;}
+        .login-box button:hover {background: #d40000;}
+        .dashboard {display: none; max-width: 900px; margin: 30px auto; padding: 20px;}
+        .header {background: linear-gradient(135deg, #8B0000, #d40000); padding: 20px; border-radius: 10px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;}
+        .header h2 {color: #FFD700;}
+        .logout {background: #000; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;}
+        .form-group {background: #2a2a2a; padding: 25px; border-radius: 10px; margin-bottom: 25px;}
+        .form-group label {display: block; margin-bottom: 8px; color: #FFD700; font-weight: bold;}
+        .form-group input, .form-group select, .form-group textarea {width: 100%; padding: 12px; background: #1a1a1a; border: 2px solid #444; color: white; border-radius: 5px; font-size: 15px; margin-bottom: 15px;}
+        .form-group textarea {min-height: 150px; resize: vertical;}
+        .submit-btn {background: #8B0000; color: white; padding: 15px 40px; border: none; font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer;}
+        .submit-btn:hover {background: #d40000;}
+        .news-list {background: #2a2a2a; padding: 25px; border-radius: 10px;}
+        .news-item {background: #1a1a1a; padding: 15px; margin-bottom: 15px; border-radius: 5px; border-right: 4px solid #8B0000;}
+        .news-item h4 {color: #FFD700; margin-bottom: 5px;}
+        .delete-btn {background: #d40000; color: white; padding: 8px 15px; border: none; border-radius: 3px; cursor: pointer; float: left;}
+    </style>
+</head>
+<body>
+    <div class="login-box" id="loginBox">
+        <h1>🏟️ الميدان الجنوبي</h1>
+        <h3 style="text-align:center; margin-bottom:30px; color:#ccc;">لوحة التحكم</h3>
+        <input type="password" id="password" placeholder="كلمة السر">
+        <button onclick="login()">دخول</button>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <div class="header">
+            <h2>لوحة تحكم الميدان الجنوبي</h2>
+            <button class="logout" onclick="logout()">خروج</button>
+        </div>
+
+        <div class="form-group">
+            <h3 style="color:#FFD700; margin-bottom:20px;">إضافة خبر جديد</h3>
+            <label>عنوان الخبر</label>
+            <input type="text" id="newsTitle">
+            
+            <label>القسم</label>
+            <select id="newsCategory">
+                <option value="breaking">أخبار عاجلة</option>
+                <option value="reports">تقارير خاصة</option>
+                <option value="articles">مقالات الرأي</option>
+                <option value="poetry">قصائد شعرية</option>
+                <option value="aden">أخبار عدن</option>
+                <option value="culture">ثقافة وفنون</option>
+                <option value="sports">رياضة</option>
+                <option value="variety">منوعات</option>
+            </select>
+            
+            <label>رابط الصورة</label>
+            <input type="text" id="newsImage" placeholder="https://images.unsplash.com/...">
+            
+            <label>نص الخبر</label>
+            <textarea id="newsContent"></textarea>
+            
+            <button class="submit-btn" onclick="addNews()">نشر الخبر</button>
+        </div>
+
+        <div class="news-list">
+            <h3 style="color:#FFD700; margin-bottom:20px;">الأخبار المنشورة</h3>
+            <div id="newsList"></div>
+        </div>
+    </div>
+
+    <script>
+        const PASSWORD = 'almaydan2026';
+        
+        function login() {
+            if(document.getElementById('password').value === PASSWORD) {
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                loadNews();
+            } else {
+                alert('كلمة السر خاطئة');
+            }
+        }
+        
+        function logout() {
+            document.getElementById('loginBox').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('password').value = '';
+        }
+        
+        function addNews() {
+            const news = {
+                title: document.getElementById('newsTitle').value,
+                category: document.getElementById('newsCategory').value,
+                image: document.getElementById('newsImage').value,
+                content: document.getElementById('newsContent').value,
+                date: new Date().toLocaleDateString('ar-SA')
+            };
+            
+            if(!news.title || !news.content) {
+                alert('اكتب العنوان والنص');
+                return;
+            }
+            
+            let allNews = JSON.parse(localStorage.getItem('almaydanNews') || '[]');
+            allNews.unshift(news);
+            localStorage.setItem('almaydanNews', JSON.stringify(allNews));
+            
+            alert('تم نشر الخبر بنجاح');
+            document.getElementById('newsTitle').value = '';
+            document.getElementById('newsContent').value = '';
+            document.getElementById('newsImage').value = '';
+            loadNews();
+        }
+        
+        function loadNews() {
+            const allNews = JSON.parse(localStorage.getItem('almaydanNews') || '[]');
+            const list = document.getElementById('newsList');
+            list.innerHTML = '';
+            
+            allNews.forEach((news, index) => {
+                list.innerHTML += `
+                    <div class="news-item">
+                        <button class="delete-btn" onclick="deleteNews(${index})">حذف</button>
+                        <h4>${news.title}</h4>
+                        <p style="color:#999; font-size:14px;">${news.category} - ${news.date}</p>
+                    </div>
+                `;
+            });
+        }
+        
+        function deleteNews(index) {
+            if(confirm('متأكد من حذف الخبر؟')) {
+                let allNews = JSON.parse(localStorage.getItem('almaydanNews') || '[]');
+                allNews.splice(index, 1);
+                localStorage.setItem('almaydanNews', JSON.stringify(allNews));
+                loadNews();
+            }
+        }
+        
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') login();
+        });
+    </script>
+</body>
+</html>
